@@ -6,7 +6,7 @@ const swipe = byId("swipe");
 const swipeCard = byId("swipe-open");
 const swipePhotos = byId("swipe-photos");
 const swipeMode = byId("swipe-mode");
-const gridMode = byId("grid-mode");
+const homeButton = byId("home");
 const favoritesButton = byId("favorites-button");
 const saveButton = byId("save");
 const nextButton = byId("next");
@@ -165,9 +165,9 @@ function showMode(nextMode) {
   grid.hidden = mode !== "grid";
   undoButton.hidden = mode !== "swipe";
   swipeMode.setAttribute("aria-pressed", String(mode === "swipe"));
-  gridMode.setAttribute("aria-pressed", String(mode === "grid"));
-  if (mode === "grid" && (swipe.contains(focused) || focused === undoButton)) gridMode.focus();
-  if (mode === "swipe" && grid.contains(focused)) swipeMode.focus();
+  homeButton.hidden = mode === "grid";
+  if (mode === "grid" && (swipe.contains(focused) || focused === homeButton)) swipeMode.focus();
+  if (mode === "swipe" && (grid.contains(focused) || focused === swipeMode)) swipeCard.focus();
 }
 
 function describePosition() {
@@ -302,9 +302,11 @@ swipeCard.addEventListener("pointerup", (event) => {
   const dy = event.clientY - contact.y;
   const { axis } = contact;
   const horizontal = axis !== "vertical" && Math.abs(dx) > Math.abs(dy) * 1.4;
+  const vertical = axis !== "horizontal" && Math.abs(dy) > Math.abs(dx) * 1.4;
   contact = null;
   ignorePointerClick = Boolean(axis) || Math.hypot(dx, dy) >= 12;
-  if (horizontal && Math.abs(dx) >= 52) advance(dx > 0);
+  if (vertical && dy <= -52) advance(false);
+  else if (horizontal && Math.abs(dx) >= 52) advance(dx > 0);
 });
 
 swipeCard.addEventListener("pointercancel", (event) => {
@@ -317,7 +319,7 @@ swipeCard.addEventListener("click", (event) => {
   if (!suppress && designs[index]) openDetails(designs[index], swipeCard);
 });
 
-for (const [control, selectedMode] of [[swipeMode, "swipe"], [gridMode, "grid"]]) {
+for (const [control, selectedMode] of [[swipeMode, "swipe"], [homeButton, "grid"]]) {
   control.addEventListener("click", () => {
     manualMode = true;
     showMode(selectedMode);
