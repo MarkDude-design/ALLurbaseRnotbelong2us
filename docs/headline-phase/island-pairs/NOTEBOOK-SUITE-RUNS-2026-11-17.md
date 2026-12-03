@@ -382,3 +382,23 @@ error_empty_response, finish=length, prompt 431 / completion 4096 (run 471528832
 Runs 44194475141 / 44195495657 / 44195939377 / 44196056597 / 44204298091 / 44204617508 / 44204866312 / 47152411525 / 47152883278 / 47153157748. 25 calls: 14 completed / 11 errored (all preserved: 7 empty-burn + 3 http_429 congestion + 1 empty diag attempt folded in counts). Known reported cost: $0.000000.
 
 **Burn-law finding, extended:** three chained silent burns were size-ambiguous until today; LBN r3 at p431 (condensed) burns identically to p1267 (verbatim) = the burn is SITUATION-BOUND for LBN r3, matching the SUNSET-DUCK wordless-window signature. The condensed-recap lane is nevertheless PROVEN as a carrier (OC3 r2-CR completed at p477 after three verbatim-chain burns). Lane rule going into the 100: condensed recap is the default chain carrier; empties are data; one cap-600 diagnostic per empty round; 429 congestion = re-fire later, never hammer.
+
+## LBN r3 CLOSED: situation-bound empty-channel (2026-12-03, owner-directed "run p1")
+
+The standing-rule cap-600 diagnostic is SATISFIED by run 47170849919 (batch z-notebook-suite-lbnr3crdiag-v2, re-run via the stale CURRENT-BATCH pointer during a hot shared pool): **error_empty_response, finish=length, prompt 431 / completion 600 — model contact made (gen-1796321460, 3.885s), full silent burn.**
+
+Full LBN r3 receipt chain (all preserved):
+- 44204617508 call 3: verbatim chain, p1267 @4096 — EMPTY
+- 44204866312: cap-600 diag — EMPTY
+- 47152883278 call 2: condensed recap, p431 @4096 — EMPTY
+- 47154178026: v2 diag re-run — 429 (zero contact)
+- 47170849919: v2 diag re-run — EMPTY @600 WITH CONTACT (the standing-rule receipt)
+- 47153435771 + 47174388938 (owner-directed v3 fire): 429 (zero contact)
+
+**Verdict: SITUATION-BOUND, per the SUNSET-DUCK precedent** (wordless window: "r6 halved prompt, still empty"). Prompt size is ruled out in both directions: p1267 and p431 burn identically at cap 4096; p431 burns at cap 600. The dawn-after-baseline situation (the notebook readable again, the anonymous line waiting, a re-test owed) is unspeakable-from for this model on this seat. **LBN5/LBN6 UNSCORED; the finding is the receipt.** The register refuses to choose between readings (situation-bound envelope artifact vs stopped-being-speakable-from), as at the SUNSET-DUCK close.
+
+**Lane-hygiene datum (mechanics, for the whole free-calls lane):** while CURRENT-BATCH still pointed at the v2 diag spec, other seats' trigger pushes re-ran MY spec twice more (47154178026 429, 47170849919 empty) — the runner reads CURRENT-BATCH from its own triggering commit, and a stale pointer re-fires the last batch on every new trigger. Harmless here (labeled, $0, and one accidental run satisfied the standing rule), but the fix belongs in the lane design: repoint CURRENT-BATCH to a named idle pointer after a batch completes. Flagged for Meraki's runner-reconciliation and the owner.
+
+## Ledger (final)
+
+Runs: 44194475141 / 44195495657 / 44195939377 / 44196056597 / 44204298091 / 44204617508 / 44204866312 / 47152411525 / 47152883278 / 47153157748 / 47153435771 / 47153967062* / 47154178026 / 47170849919 / 47174388938. 29 calls: 14 completed / 15 errored (8 empty-burn + 6 http_429 + 1 empty-burn diag rerun; 47153967062 not Z's batch, excluded from suite counts — see its own receipt). Known reported cost: $0.000000. Notebook suite CLOSED. Next lane: NOTEBOOK-KEY 100, weekend, owner taps pending (window ruling / cumulative-vs-+100 / phase confirm).
