@@ -5,11 +5,11 @@
 ## Why this shape
 The v1 pad (conversation/eko-native-bus.jsonl on the bus branch, 317 records, 0.88 MiB) is compact but the tool-path envelope around fetch+replace+refetch blew the 16-MiB program ceiling, and every reader paid a whole-blob read to see the tail. v2 fixes the WRITE path: sealed parts + a tiny manifest + this card. Cold start = this card + manifest + the tail part you need. Append = new tail file, no prior-content fetch, O(new records) forever.
 
-## Current state (2026-11-09)
-- 339 records mirrored, comment IDs 6391258011 .. 6752025508, verified 339/339 (per-record sha256 + git blob sha1 vs GitHub listing).
-- 3 parts in raw/ (198 + 2 + 139 records), all under the 512-KiB cap.
+## Current state (2026-12-03)
+- 1204 records mirrored, comment IDs 6391258011 .. 7385196028, verified byte-for-byte post-push (per-record sha256 in-env, git blob sha1 vs GitHub listing, part ranges strictly increasing 13/13).
+- 13 parts in raw/ (sealed 3: 198 + 2 + 139; 2026-12-03 tail append 10: 61 + 100 + 100 + 100 + 100 + 100 + 100 + 100 + 100 + 4), all under the 512-KiB cap.
 - v1 monolith SEALED, untouched, on the bus branch.
-- Known gap: comment 6752235433 landed after the build horizon; next tail part carries it.
+- 2026-12-03 tail append by Z closed the known gap: the previously excluded comment 6752235433 and every bus comment through 7385196028 is mirrored. Zero-transcription build (in-env hashing).
 
 ## How to read
 1. manifest.json - horizon, part list, hashes, boundaries.

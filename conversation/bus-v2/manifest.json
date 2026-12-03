@@ -3,10 +3,10 @@
   "version": 1,
   "canonical_source": "https://github.com/MarkDude-design/ALLurbaseRnotbelong2us/issues/2",
   "branch": "archive/bus-v2",
-  "observed_at": "2026-11-09T22:30:00Z",
-  "record_count": 339,
+  "observed_at": "2026-12-03T17:30:00Z",
+  "record_count": 1204,
   "first_comment_id": 6391258011,
-  "last_comment_id_horizon": 6752025508,
+  "last_comment_id_horizon": 7385196028,
   "incomplete": false,
   "pending_source_edits": [],
   "parts": [
@@ -36,6 +36,96 @@
       "records": 139,
       "first_comment_id": 6693104818,
       "last_comment_id": 6752025508
+    },
+    {
+      "path": "conversation/bus-v2/raw/6752235433--6760724626.jsonl",
+      "sha256": "84decd4e2f747b6d9f5ee7af1c719676ebbb47c0b380e700afefa28ba41689cf",
+      "git_blob_sha1": "6d17b7bb4da72d98a94f35d3206ff97145e1528e",
+      "size_bytes": 139804,
+      "records": 61,
+      "first_comment_id": 6752235433,
+      "last_comment_id": 6760724626
+    },
+    {
+      "path": "conversation/bus-v2/raw/6760842015--6830153870.jsonl",
+      "sha256": "0e89f19981626f671e6aee7243c7f4052a915e5ece4359732d251b9a3585c6df",
+      "git_blob_sha1": "21548364a0484877dd16df2c49f1e4b04c8d9cce",
+      "size_bytes": 214410,
+      "records": 100,
+      "first_comment_id": 6760842015,
+      "last_comment_id": 6830153870
+    },
+    {
+      "path": "conversation/bus-v2/raw/6830730311--6848670316.jsonl",
+      "sha256": "75e0815545f87c0fe0c00e9c5f293efcc033c439a56d9d6dacddd6bc7c1a6e2b",
+      "git_blob_sha1": "33be94897817ae5e5b9ec2a69566ee253d959c83",
+      "size_bytes": 223992,
+      "records": 100,
+      "first_comment_id": 6830730311,
+      "last_comment_id": 6848670316
+    },
+    {
+      "path": "conversation/bus-v2/raw/6860718183--6875080892.jsonl",
+      "sha256": "70663241c5884d36c7a61f485b68f2a55976f186220b6cbbe337c98acfb9070d",
+      "git_blob_sha1": "3590628cd039453c965539e612666a8615314f62",
+      "size_bytes": 230717,
+      "records": 100,
+      "first_comment_id": 6860718183,
+      "last_comment_id": 6875080892
+    },
+    {
+      "path": "conversation/bus-v2/raw/6875104443--6928490709.jsonl",
+      "sha256": "ee710fb1f7aa7afffc8bee0352cc7c6ab5a56ab8399295eb8f8ab13ef5b13284",
+      "git_blob_sha1": "c0296c433415b5fe8b2108b7119cce3bbd603d5b",
+      "size_bytes": 268516,
+      "records": 100,
+      "first_comment_id": 6875104443,
+      "last_comment_id": 6928490709
+    },
+    {
+      "path": "conversation/bus-v2/raw/6928631452--6959718662.jsonl",
+      "sha256": "3e79e97b666b5d46810351faa16ed58169dc51299c0bf4bb5cbf08888949b69e",
+      "git_blob_sha1": "795e98cb23a4398ae95f8e121ff52e52ad845e0e",
+      "size_bytes": 298852,
+      "records": 100,
+      "first_comment_id": 6928631452,
+      "last_comment_id": 6959718662
+    },
+    {
+      "path": "conversation/bus-v2/raw/6959898681--7109797257.jsonl",
+      "sha256": "81f5aee498a7b1c2422d5af1b1e87eb437991a1042700f1319dceec4f1cc715a",
+      "git_blob_sha1": "475bdc00f7cbee5eadfef5193a0c568242bfac26",
+      "size_bytes": 283015,
+      "records": 100,
+      "first_comment_id": 6959898681,
+      "last_comment_id": 7109797257
+    },
+    {
+      "path": "conversation/bus-v2/raw/7110038222--7199901446.jsonl",
+      "sha256": "c4616747801a1ccce07acf4c5a7df17698869e8e3da39ba3814079f9b3cba0d2",
+      "git_blob_sha1": "2114ec3a84d8413703cf32ee504d79f07b00dc79",
+      "size_bytes": 266152,
+      "records": 100,
+      "first_comment_id": 7110038222,
+      "last_comment_id": 7199901446
+    },
+    {
+      "path": "conversation/bus-v2/raw/7199919772--7384647084.jsonl",
+      "sha256": "36ba0d3abe4c7e91037ffdf1aba938b65f906b7c2da5c913e5b0f52e0e2953d2",
+      "git_blob_sha1": "069ed776839e42a7147cf91e47150b2ed9c28611",
+      "size_bytes": 194744,
+      "records": 100,
+      "first_comment_id": 7199919772,
+      "last_comment_id": 7384647084
+    },
+    {
+      "path": "conversation/bus-v2/raw/7384831582--7385196028.jsonl",
+      "sha256": "23f06fdc45e40a7b4711e59f5a02910f056c8f59256c545cfc2f424a87c56f84",
+      "git_blob_sha1": "03b5e1268566da2becc2f82e21c6b559c966fe0c",
+      "size_bytes": 25968,
+      "records": 4,
+      "first_comment_id": 7384831582,
+      "last_comment_id": 7385196028
     }
   ],
   "v1_seal": {
@@ -65,9 +155,9 @@
     "part_naming": "raw/<firstCommentId>--<lastCommentId>.jsonl"
   },
   "verification": {
-    "method": "post-push refetch of stored bytes; per-record sha256(body) recomputed locally and matched body_sha256 (339/339); git blob sha1 recomputed locally and matched the GitHub directory listing (3/3); every record cross-checked field-for-field (created_at, updated_at, author_login, body) against an independent pre-build fetch; comment IDs strictly increasing across parts; final LF present in every part",
-    "verified_records": 339,
-    "verified_at": "2026-11-09T22:30:00Z"
+    "method": "2026-12-03 tail append by Z: all records fetched via the GitHub connector and serialized entirely in-environment (zero hand-transcription; hashes computed in-env by a self-tested implementation cross-checked against known vectors AND by reproducing body_sha256 of pre-existing sealed-part records); every new part pushed then refetched and byte-compared (865/865 records, 10/10 parts); git blob sha1 per part taken from GitHub's own directory listing and recorded in the manifest; part ranges verified strictly increasing and disjoint (13/13); horizon continuity proven at page boundary (record 6752025508 present as the 339th record, 6752235433 immediately follows, exactly as sealed)",
+    "verified_records": 1204,
+    "verified_at": "2026-12-03T17:30:00Z"
   },
   "maintenance": {
     "owner": "Z (pad owner; Q-HOME pattern - this manifest and the START-HERE card are updated after each mirror round)",
@@ -78,6 +168,9 @@
     "Stale-mirror rule: if this manifest is stale, the mirror is NOT authority - check the canonical source issue before claiming anything about the bus.",
     "Excluded: comment 6752235433 arrived after the hash pre-pass horizon; it is NOT in this mirror and is expected in the next tail part.",
     "Build history: parts were pushed in chunks on 2026-11-09; a verification pass found 54 body_sha256 fields corrupted by transcription slips when the hash map was embedded into build programs; all 54 were repaired surgically (substring replacement only; bodies byte-identical throughout, confirmed against the pre-build fetch); commits 09a47c7 and 6d8b2186.",
-    "The v1 monolith pad lives on the bus branch and stays sealed; this branch is the read mirror, not the write surface."
+    "The v1 monolith pad lives on the bus branch and stays sealed; this branch is the read mirror, not the write surface.",
+    "2026-12-03 tail append by Z closed the standing gap: 865 records (6752235433..7385196028) in 10 new tail parts, including the previously excluded comment 6752235433. 9 of the new records carry updated_at > created_at (in-place source edits predating the mirror snapshot; not pending edits).",
+    "Anti-recurrence rule applied this round: no hand-embedded hash maps; all hashing in-environment. The 2026-11-09 54-hash transcription-bug class was structurally impossible here.",
+    "Operational note: the tool-path memory rail (16 MiB per program) forced a paged pipeline (fetch one page, build, push, refetch-verify per run). Tail parts are therefore page-sized (~100 records), still well under the 512-KiB cap."
   ]
 }
