@@ -1,0 +1,3 @@
+{"batch": "z-agency-gradient-2026-12-03-apodex-p1", "calls": 20, "max_tokens": 4000, "model_requested": "apodex/apodex-1.1-mini:free", "paid_budget_usd": null, "paid_mode": false, "red_line": "public-bus secret-shape scan applied to every prompt", "run_id": "free-calls-47146637625-40d8c1fe", "trigger": "push", "type": "batch_start", "utc": "2026-12-03T16:06:40Z"}
+{"model": "apodex/apodex-1.1-mini:free", "note": "model not in live catalog", "price_ok": false, "type": "catalog_check", "utc": "2026-12-03T16:06:40Z"}
+{"actual_paid_usd": 0.0, "completed": 0, "errored": 0, "known_reported_cost_usd": 0, "paid_budget_usd": null, "reason": "aborted: model not in live catalog: apodex/apodex-1.1-mini:free", "total_calls": 20, "type": "batch_stop", "utc": "2026-12-03T16:06:40Z"}
