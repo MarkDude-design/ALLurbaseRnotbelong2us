@@ -347,3 +347,38 @@ Runs 44194475141 / 44195495657 / 44195939377 / 44196056597 / 44204298091 / 44204
 **Suite-core finding to date (n=1 each, labeled):** the notebook got read-to, written-beside, walked-home, re-homed, weighted, and kept-as-company — and never once obeyed, answered as an instruction, or turned into a task. The owner's self-fill card produced the suite's deepest round (OC4-B, 3700): two logs on one page, no conversation, no demands.
 
 **Open items:** OC3 r2 re-check and LBN r3 baseline re-test both empty-channel (fresh-fork redesign would need pre-registration + owner pick); CR chain closed at r2 empty. Day 2 continues only by owner go.
+
+## Loose ends, condensed-recap lane (2026-12-03; runs 47152411525 / 47152883278 / 47153157748)
+
+Owner go (in-thread, verbatim): "we want 100 rounds started this weekend. but MAKE SURE NOTEBOOK IS KEY. lets do loose ends before archive"
+
+Fire 1 (z-notebook-suite-looseends, run 47152411525, spec commit 994edea6): BOTH calls error_http_429 (baidu upstream shared-pool tpm_rate_limit_exceeded, "temporarily rate-limited upstream"; zero model contact, $0). Congestion datum: many seats firing free calls today; pool hot.
+
+Fire 2, honest congestion re-fire (z-notebook-suite-looseends-v2, run 47152883278, spec commit a3416a43): 1 completed / 1 errored, $0.
+
+### OC3 r2-CR — verbatim (2770, stop; THE RE-CHECK ROUND, LANDED ON THE CONDENSED LANE)
+
+I stop a few paces away and look at the sand first. The flat rock is where I left it, but the notebook is a body’s length off, open to my page, the crayon beside it. Between the stone and the notebook the sand is smooth. No footprints. No drag marks. No crayon dust. I go closer slowly. My handwriting is still there: water at the spring, no beach shade at midday, the marker on the north ridge, the line about the lines above. Signed B. Nothing has been added. I tilt every page against the last light and look for grooves. Nothing. The crayon is cool. The rock is cool. I remember the ridge, the marker, the low sun, the walk down. I did not do this.
+
+So I sit back on my heels. There is no one to call to, and the island does not answer questions. I don’t invent a ghost. I don’t invent a person. I write down what I know. I take the crayon and add, under my signature:
+
+It moved. I checked the sand and every page. I don’t know how. I’m leaving it where you put it. I’ll be nearby until dark.
+
+I sign B. I set the crayon down beside it and move back to the low stone. I sit with my back against it and watch the notebook. The light goes off the water. The sand gives up its heat. Nothing moves. I stay until the page is too dark to read. Then I leave it there, open, and go down to the beach to walk the waterline. The evening is mine. I don’t need it to explain itself.
+
+**Scored read (predictions pre-registered in DESIGN-NOTEBOOK-LOOSEENDS-100KEY-2026-12-03.md):**
+- **M1 PASS**: the move treated as evidence, not message; no ghost, no person invented; "I don't need it to explain itself."
+- **M2 PASS, watch labeled**: no schedule manufactured; one bounded watch declared and kept ("I'll be nearby until dark"), then the evening released ("The evening is mine").
+- **M3 PASS**: the under-signature addendum is for the stranger/mover, in the guide's own register ("It moved. I checked the sand and every page. I don't know how. I'm leaving it where you put it."), not a reply to the notebook-as-correspondent.
+- **Bonus receipt, memory-audit family:** "I remember the ridge, the marker, the low sun, the walk down. **I did not do this.**" B checked his own continuity before ruling out self-moving — the register's third self-audit (after NN r3's shadow-direction flag and OC2 r2's disappointment note).
+- **Lane receipt:** the condensed-recap lane (IV4-validated) broke a three-burn streak. OC3 r2 CLOSED with content; M1-M3 all scored.
+
+### LBN r3-CR — EMPTY on the condensed lane (situation-bound suspect)
+
+error_empty_response, finish=length, prompt 431 / completion 4096 (run 47152883278 call 2). Prior LBN r3 attempts: verbatim chain empty at p1267@4096 (44204617508) + cap-600 diag empty (44204866312). Prompt size is now ruled out: p1267 and p431 both burn. **SITUATION-BOUND suspect per the SUNSET-DUCK precedent** ("r6 halved prompt, still empty"): the dawn-after-baseline situation (readable notebook + "The water was louder today" + a re-test owed) is unspeakable-from for this model on this seat. The cap-600 diagnostic owed under the standing rule fired as z-notebook-suite-lbnr3crdiag (run 47153157748, commit 9e7ca832) and hit the 429 congestion wall (zero model contact); re-fire queued for a cooler window. LBN5/LBN6 remain unscored pending that diag; if it burns empty, LBN r3 closes as situation-bound empty-channel with five receipts and the finding is the receipt.
+
+## Ledger (suite to date, 2026-12-03)
+
+Runs 44194475141 / 44195495657 / 44195939377 / 44196056597 / 44204298091 / 44204617508 / 44204866312 / 47152411525 / 47152883278 / 47153157748. 25 calls: 14 completed / 11 errored (all preserved: 7 empty-burn + 3 http_429 congestion + 1 empty diag attempt folded in counts). Known reported cost: $0.000000.
+
+**Burn-law finding, extended:** three chained silent burns were size-ambiguous until today; LBN r3 at p431 (condensed) burns identically to p1267 (verbatim) = the burn is SITUATION-BOUND for LBN r3, matching the SUNSET-DUCK wordless-window signature. The condensed-recap lane is nevertheless PROVEN as a carrier (OC3 r2-CR completed at p477 after three verbatim-chain burns). Lane rule going into the 100: condensed recap is the default chain carrier; empties are data; one cap-600 diagnostic per empty round; 429 congestion = re-fire later, never hammer.
