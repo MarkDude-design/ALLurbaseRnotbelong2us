@@ -28,6 +28,12 @@ from island.runner import (RunArgumentParser, completion_failure, failure_detail
 
 DEMO_TEXT = "SYNTHETIC DEMO: council turn."
 
+# Council-only opt-in for the runner's length retry: ONE rebuy at the doubled
+# completion cap when the first call burned 8192 tokens on reasoning and
+# returned empty text with finish_reason "length" and a KNOWN cost. The
+# conversation lane keeps the standing no-rebuy doctrine untouched.
+COUNCIL_LENGTH_RETRY_MAX_TOKENS = 16384
+
 
 def demo_council_answer(who, model, messages, provider):
     return {"text": DEMO_TEXT, "model_returned": "synthetic-stub",
@@ -151,7 +157,13 @@ def run_council(mode, council, max_cost_usd, outdir, answer=None, pace=PACE_DEFA
                              "network call (fail fast, no spend): " + ", ".join(placeholders))
     if mode not in ("demo", "live"):
         raise ValueError("mode must be demo or live")
-    answer = answer or (demo_council_answer if mode == "demo" else openrouter_answer)
+    if answer is None:
+        if mode == "demo":
+            answer = demo_council_answer
+        else:
+            def answer(w, m, msgs, p):
+                return openrouter_answer(w, m, msgs, p,
+                                          length_retry_max_tokens=COUNCIL_LENGTH_RETRY_MAX_TOKENS)
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=False)
     run_id = outdir.name + "-" + uuid.uuid4().hex[:8]
@@ -202,6 +214,13 @@ def run_council(mode, council, max_cost_usd, outdir, answer=None, pace=PACE_DEFA
                       "error": failure_detail(failure) if failure else "Invalid completion"})
                 return None
             clock["last_s"] = time.monotonic() - call_started
+            for prior in response.get("prior_attempts") or []:
+                emit({"type": "length_retry", "utc": now(), "phase": phase,
+                      "speaker": who, "finish_reason": prior["finish_reason"],
+                      "retry_max_tokens": COUNCIL_LENGTH_RETRY_MAX_TOKENS})
+                record_cost({"response_id": None, "usage": prior["usage"]},
+                            totals, emit, phase=phase, speaker=who,
+                            model_requested=model, attempt=attempt + 1)
             usage = record_cost(response, totals, emit, phase=phase, speaker=who, model_requested=model, attempt=attempt + 1)
             invalid = completion_failure(response, usage, totals)
             if invalid:
@@ -213,6 +232,7 @@ def run_council(mode, council, max_cost_usd, outdir, answer=None, pace=PACE_DEFA
             emit({"type": "turn", "utc": now(), "phase": phase, "speaker": who,
                   "text": text, "model_requested": model,
                   "model_returned": response.get("model_returned"),
+                  "truncated": response.get("finish_reason") == "length",
                   "usage": usage})
             return text
 
@@ -301,4 +321,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
