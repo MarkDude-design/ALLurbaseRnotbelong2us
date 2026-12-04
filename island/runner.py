@@ -137,7 +137,7 @@ def demo_answer(who, model, messages, provider):
             "total_tokens": 0, "cost_usd": 0.0}}
 
 
-def openrouter_answer(who, model, messages, provider, length_retry_max_tokens=None):
+def openrouter_answer(who, model, messages, provider, max_tokens=8192, length_retry_max_tokens=None):
     # PAID-NO-TEXT REPAIR (runs 41505052609-1 + 41509741842, 2026-11-02):
     # max_tokens is a COMPLETION budget covering reasoning + content together.
     # At 1600, low-effort reasoning could starve content to empty while the
@@ -157,7 +157,12 @@ def openrouter_answer(who, model, messages, provider, length_retry_max_tokens=No
     # this terminal for the conversation lane: no automatic rebuy, no behavior
     # change. Prior-attempt usage rides along in prior_attempts so every paid
     # attempt stays receipted per-call.
-    result = _openrouter_call(model, messages, provider, 8192)
+    # SYNTHESIS HEADROOM (matrix run 47285991246, 2026-12-04): max_tokens is
+    # now a parameter so the council can give its chair phases (synthesis,
+    # verdict — the longest prompts) a higher first-call cap. Default 8192
+    # keeps every other caller byte-identical; a cap is a ceiling, not a
+    # purchase, so the raise costs nothing unless tokens are actually spent.
+    result = _openrouter_call(model, messages, provider, max_tokens)
     attempts = 1
     prior_attempts = []
     if (length_retry_max_tokens
