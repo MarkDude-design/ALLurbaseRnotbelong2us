@@ -33,6 +33,30 @@ def council():
 
 
 class ChairHeadroomTests(unittest.TestCase):
+    def test_failed_rebuy_preserves_paid_first_attempt_and_stops(self):
+        import json
+        for error in (RuntimeError("OpenRouter HTTP 429"),
+                      RuntimeError("OpenRouter network error")):
+            with self.subTest(error=str(error)):
+                with mock.patch.dict(os.environ, {"OPENROUTER_API_KEY": "test-key"}):
+                    with mock.patch("island.runner._openrouter_call",
+                                    side_effect=[empty_length(), error]) as dial:
+                        with tempfile.TemporaryDirectory() as tmp:
+                            folder = Path(tmp) / "council"
+                            result = run_council("live", council(), 10.0,
+                                                 folder, pace="off")
+                            events = [json.loads(x) for x in
+                                      (folder / "bus.jsonl").read_text().splitlines()]
+                self.assertEqual(dial.call_count, 2)
+                self.assertEqual(result["stop"], "accounting_uncertain")
+                self.assertAlmostEqual(result["totals"]["cost_usd"], 0.01)
+                self.assertEqual(result["totals"]["unknown_cost_calls"], 1)
+                self.assertIsNone(result["totals"]["total_cost_usd"])
+                costs = [e for e in events if e["type"] == "cost_receipt"]
+                self.assertEqual([e["cost_status"] for e in costs], ["KNOWN", "UNKNOWN"])
+                self.assertEqual(costs[0]["response_id"], "r-empty")
+                self.assertFalse(any(e["type"] == "turn" for e in events))
+
     def test_caps_by_role(self):
         self.assertEqual(council_caps("chair"), (COUNCIL_CHAIR_MAX_TOKENS,
                                                  COUNCIL_CHAIR_LENGTH_RETRY_MAX_TOKENS))

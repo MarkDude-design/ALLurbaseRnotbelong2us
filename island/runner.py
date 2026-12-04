@@ -170,8 +170,19 @@ def openrouter_answer(who, model, messages, provider, max_tokens=8192, length_re
             and result.get("finish_reason") == "length"
             and result["usage"]["cost_usd"] is not None):
         prior_attempts.append({"finish_reason": result["finish_reason"],
+                               "response_id": result.get("response_id"),
                                "usage": dict(result["usage"])})
-        result = _openrouter_call(model, messages, provider, length_retry_max_tokens)
+        try:
+            result = _openrouter_call(model, messages, provider, length_retry_max_tokens)
+        except Exception as exc:
+            # Return both attempt receipts even when the rebuy has no response.
+            # Propagating here loses the known first charge and lets the outer
+            # retry loop buy the entire pair again. Unknown cost stops the run.
+            result = {"text": "", "finish_reason": "error", "response_id": None,
+                      "model_returned": None, "provider_returned": None,
+                      "transport_error": failure_detail(exc),
+                      "usage": {"prompt_tokens": None, "completion_tokens": None,
+                                "total_tokens": None, "cost_usd": None}}
         attempts = 2
     result["attempts"] = attempts
     if prior_attempts:

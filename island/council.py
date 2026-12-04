@@ -240,7 +240,7 @@ def run_council(mode, council, max_cost_usd, outdir, answer=None, pace=PACE_DEFA
                 emit({"type": "length_retry", "utc": now(), "phase": phase,
                       "speaker": who, "finish_reason": prior["finish_reason"],
                       "retry_max_tokens": council_caps(who)[1]})
-                record_cost({"response_id": None, "usage": prior["usage"]},
+                record_cost({"response_id": prior.get("response_id"), "usage": prior["usage"]},
                             totals, emit, phase=phase, speaker=who,
                             model_requested=model, attempt=attempt + 1)
             usage = record_cost(response, totals, emit, phase=phase, speaker=who, model_requested=model, attempt=attempt + 1)
