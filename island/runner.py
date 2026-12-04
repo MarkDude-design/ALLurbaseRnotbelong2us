@@ -88,7 +88,8 @@ def retry_wait_s(exc, attempt):
 def pace_wait_s(pace, last_call_s):
     """50% syscall speed cut: wait the previous call's duration before dialing again.
 
-    Sub-floor waits (instant demo stubs) are skipped so tests stay fast."""
+    Sub-floor waits (instant demo stubs) are skipped so tests stay fast.
+    """
     if pace == "half" and last_call_s > PACE_MIN_S:
         return last_call_s
     return 0.0
@@ -136,7 +137,7 @@ def demo_answer(who, model, messages, provider):
             "total_tokens": 0, "cost_usd": 0.0}}
 
 
-def openrouter_answer(who, model, messages, provider):
+def openrouter_answer(who, model, messages, provider, length_retry_max_tokens=None):
     # PAID-NO-TEXT REPAIR (runs 41505052609-1 + 41509741842, 2026-11-02):
     # max_tokens is a COMPLETION budget covering reasoning + content together.
     # At 1600, low-effort reasoning could starve content to empty while the
@@ -149,8 +150,27 @@ def openrouter_answer(who, model, messages, provider):
     # finish_reason receipt stays the diagnosis if the tail ever reaches here.
     # Empty or unmetered completions are terminal structured failures. Do not
     # automatically buy another completion, including on finish_reason=length.
+    # COUNCIL LENGTH RETRY (council-matrix run 47285991246, 2026-12-04): the
+    # council lane opts in via length_retry_max_tokens for exactly ONE rebuy
+    # when the first call burned its 8192 completion budget on reasoning
+    # (empty text, finish_reason length, cost KNOWN). The default (None) keeps
+    # this terminal for the conversation lane: no automatic rebuy, no behavior
+    # change. Prior-attempt usage rides along in prior_attempts so every paid
+    # attempt stays receipted per-call.
     result = _openrouter_call(model, messages, provider, 8192)
-    result["attempts"] = 1
+    attempts = 1
+    prior_attempts = []
+    if (length_retry_max_tokens
+            and not (result.get("text") or "").strip()
+            and result.get("finish_reason") == "length"
+            and result["usage"]["cost_usd"] is not None):
+        prior_attempts.append({"finish_reason": result["finish_reason"],
+                               "usage": dict(result["usage"])})
+        result = _openrouter_call(model, messages, provider, length_retry_max_tokens)
+        attempts = 2
+    result["attempts"] = attempts
+    if prior_attempts:
+        result["prior_attempts"] = prior_attempts
     failure = completion_failure(result, result["usage"], {"unknown_cost_calls": 0})
     result["failure"] = failure[0] if failure else None
     return result
@@ -387,4 +407,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
