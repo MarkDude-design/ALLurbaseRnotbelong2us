@@ -34,6 +34,27 @@ DEMO_TEXT = "SYNTHETIC DEMO: council turn."
 # conversation lane keeps the standing no-rebuy doctrine untouched.
 COUNCIL_LENGTH_RETRY_MAX_TOKENS = 16384
 
+# SYNTHESIS HEADROOM (matrix run 47285991246, 2026-12-04): both chair phases
+# (synthesis, verdict) carry the longest prompts — all sub answers inside the
+# synthesis, synthesis + critiques inside the verdict — so the chair gets a
+# higher FIRST-call cap, and if reasoning still starves content, ONE rebuy at
+# the 24576 ceiling (the B4 precedent ceiling, Nov 2026 repair history). A cap
+# is a ceiling, not a purchase: the raise costs nothing unless tokens are
+# actually spent, and the per-run soft budget still governs totals.
+COUNCIL_CHAIR_MAX_TOKENS = 16384
+COUNCIL_CHAIR_LENGTH_RETRY_MAX_TOKENS = 24576
+
+
+def council_caps(who):
+    """Completion caps per council role: (first-call cap, length-retry cap).
+
+    who == "chair" covers exactly the synthesis and verdict phases; subs and
+    critiques keep the standing 8192/16384 pair.
+    """
+    if who == "chair":
+        return COUNCIL_CHAIR_MAX_TOKENS, COUNCIL_CHAIR_LENGTH_RETRY_MAX_TOKENS
+    return 8192, COUNCIL_LENGTH_RETRY_MAX_TOKENS
+
 
 def demo_council_answer(who, model, messages, provider):
     return {"text": DEMO_TEXT, "model_returned": "synthetic-stub",
@@ -162,8 +183,9 @@ def run_council(mode, council, max_cost_usd, outdir, answer=None, pace=PACE_DEFA
             answer = demo_council_answer
         else:
             def answer(w, m, msgs, p):
-                return openrouter_answer(w, m, msgs, p,
-                                          length_retry_max_tokens=COUNCIL_LENGTH_RETRY_MAX_TOKENS)
+                base, retry = council_caps(w)
+                return openrouter_answer(w, m, msgs, p, max_tokens=base,
+                                          length_retry_max_tokens=retry)
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=False)
     run_id = outdir.name + "-" + uuid.uuid4().hex[:8]
@@ -217,7 +239,7 @@ def run_council(mode, council, max_cost_usd, outdir, answer=None, pace=PACE_DEFA
             for prior in response.get("prior_attempts") or []:
                 emit({"type": "length_retry", "utc": now(), "phase": phase,
                       "speaker": who, "finish_reason": prior["finish_reason"],
-                      "retry_max_tokens": COUNCIL_LENGTH_RETRY_MAX_TOKENS})
+                      "retry_max_tokens": council_caps(who)[1]})
                 record_cost({"response_id": None, "usage": prior["usage"]},
                             totals, emit, phase=phase, speaker=who,
                             model_requested=model, attempt=attempt + 1)
