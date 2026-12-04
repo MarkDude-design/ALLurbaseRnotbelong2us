@@ -15,7 +15,7 @@ permissions:
 jobs:
   matrix:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       CAP: ${{ inputs.cap }}

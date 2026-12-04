@@ -83,8 +83,9 @@ class LengthRetryTests(unittest.TestCase):
 
     def test_live_council_wires_the_length_retry(self):
         events_seen = []
-        def fake_openrouter(who, model, messages, provider, length_retry_max_tokens=None):
-            events_seen.append(length_retry_max_tokens)
+        def fake_openrouter(who, model, messages, provider,
+                            max_tokens=8192, length_retry_max_tokens=None):
+            events_seen.append((who, length_retry_max_tokens))
             return good()
         old = os.environ.setdefault("OPENROUTER_API_KEY", "test-key")
         try:
@@ -96,8 +97,12 @@ class LengthRetryTests(unittest.TestCase):
             if old == "test-key":
                 os.environ.pop("OPENROUTER_API_KEY", None)
         self.assertEqual(result["stop"], "completed")
-        self.assertEqual(events_seen,
-                         [COUNCIL_LENGTH_RETRY_MAX_TOKENS] * 6)  # 2 sub + synth + 2 crit + verdict
+        # 6 calls (2 sub + synth + 2 crit + verdict), every one with a retry cap
+        self.assertEqual(len(events_seen), 6)
+        self.assertTrue(all(cap is not None for who, cap in events_seen))
+        from island.council import council_caps
+        for who, cap in events_seen:
+            self.assertEqual(cap, council_caps(who)[1])
 
     def test_council_receipts_prior_attempt_cost_and_length_retry_event(self):
         def answer(who, model, messages, provider):
@@ -118,8 +123,11 @@ class LengthRetryTests(unittest.TestCase):
         self.assertEqual(result["stop"], "completed")
         self.assertEqual(len(retries), 6)
         self.assertTrue(all(e["finish_reason"] == "length" for e in retries))
-        self.assertTrue(all(e["retry_max_tokens"] == COUNCIL_LENGTH_RETRY_MAX_TOKENS
-                            for e in retries))
+        # role-aware retry caps: subs 16384, chair 24576
+        for e in retries:
+            expected = (COUNCIL_LENGTH_RETRY_MAX_TOKENS if e["speaker"].startswith("sub")
+                        else 24576)
+            self.assertEqual(e["retry_max_tokens"], expected)
         # 6 prior attempts + 6 main calls = 12 receipted costs, all KNOWN
         self.assertEqual(len(receipts), 12)
         self.assertAlmostEqual(result["totals"]["cost_usd"], 0.18, places=9)
