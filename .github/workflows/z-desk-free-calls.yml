@@ -39,6 +39,8 @@ jobs:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -46,14 +48,11 @@ jobs:
         run: test -n "$OPENROUTER_API_KEY"
       - name: Module imports
         run: python -c "import island.free_calls"
-      - name: Resolve spec path (explicit input, else CURRENT-BATCH pointer)
-        run: |
-          SP="${{ inputs.spec_path }}"
-          if [ -z "$SP" ] || [ ! -f "$SP" ]; then
-            SP=$(head -n1 docs/free-calls/CURRENT-BATCH)
-          fi
-          echo "Using spec: $SP"
-          echo "SPEC_PATH=$SP" >> "$GITHUB_ENV"
+      - name: Resolve spec path and check fire pointer
+        env:
+          EXPLICIT_SPEC: ${{ inputs.spec_path }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: python scripts/resolve_free_call_spec.py
       - name: Spec exists
         run: test -f "$SPEC_PATH"
       - name: Run the batch
