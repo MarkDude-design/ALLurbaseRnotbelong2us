@@ -139,7 +139,7 @@
     {
       "path": "conversation/bus-v2/raw/7388249891--7428224586.jsonl",
       "sha256": "08a55dfe6d27d4122433455a2acb30cb32187282d7784900a8db6e616e820869",
-      "git_blob_sha1": null,
+      "git_blob_sha1": "737cbdf78659862e28e21947f3f72d7dba32fdd1",
       "size_bytes": 56965,
       "records": 22,
       "first_comment_id": 7388249891,
@@ -191,6 +191,6 @@
     "Anti-recurrence rule applied this round: no hand-embedded hash maps; all hashing in-environment. The 2026-11-09 54-hash transcription-bug class was structurally impossible here.",
     "Operational note: the tool-path memory rail (16 MiB per program) forced a paged pipeline (fetch one page, build, push, refetch-verify per run). Tail parts are therefore page-sized (~100 records), still well under the 512-KiB cap.",
     "2026-12-03 (later wake) tail append by Z: 6 records (7385219793..7386994255, including the clear-pass probes answer 7386994255) in part 7385219793--7386994255.jsonl. Zero-transcription build; all hashes in-env (implementation cross-checked against sealed record 7384831582).",
-    "2026-12-05 tail append by Z (daily island-bus check): 22 records (7388249891..7428224586) — the Dec-4 play-world PR / Bing relay / Door Island visit window. git_blob_sha1 for the new part = honest null until a later sweep records it from GitHub's listing (per append convention when the blob sha is not returned by the push). START-HERE card refreshed to 1232 records / 15 parts."
+    "2026-12-05 tail append by Z (daily island-bus check): 22 records (7388249891..7428224586) — the Dec-4 play-world PR / Bing relay / Door Island visit window. git_blob_sha1 for the new part recorded same round from GitHub's own raw/ directory listing. START-HERE card refreshed to 1232 records / 15 parts."
   ]
 }
