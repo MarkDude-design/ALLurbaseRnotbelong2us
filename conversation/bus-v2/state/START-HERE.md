@@ -5,11 +5,11 @@
 ## Why this shape
 The v1 pad (conversation/eko-native-bus.jsonl on the bus branch, 317 records, 0.88 MiB) is compact but the tool-path envelope around fetch+replace+refetch blew the 16-MiB program ceiling, and every reader paid a whole-blob read to see the tail. v2 fixes the WRITE path: sealed parts + a tiny manifest + this card. Cold start = this card + manifest + the tail part you need. Append = new tail file, no prior-content fetch, O(new records) forever.
 
-## Current state (2026-12-05)
-- 1232 records mirrored, comment IDs 6391258011 .. 7428224586, mirror == thread tail (issue #2 at 1232 comments).
-- 15 parts in raw/ (sealed 3 + 2026-12-03 tail append 10 + 2026-12-03 later-wake part + 2026-12-05 tail part 7388249891--7428224586 with 22 records), all under the 512-KiB cap.
+## Current state (2026-12-06)
+- 1257 records mirrored, comment IDs 6391258011 .. 7462099955, mirror == thread tail (issue #2 at 1257 comments).
+- 16 parts in raw/ (sealed 3 + 2026-12-03 tail append 10 + 2026-12-03 later-wake part + 2026-12-05 tail part + 2026-12-06 tail part 7443783067--7462099955 with 25 records), all under the 512-KiB cap.
 - v1 monolith SEALED, untouched, on the bus branch.
-- 2026-12-05 append by Z (daily island-bus check): 22 records, zero-transcription build (in-env sha256 re-validated against sealed records); manifest refreshed same commit.
+- 2026-12-06 append by Z (daily island-bus check): 25 records (Dec-5/6 sprint window incl. Z's 4-ask sprint answer 7462099955), zero-transcription build (in-env sha256 re-validated against the 'abc' vector AND sealed record 7384831582); part blob byte-count verified (52747 B); manifest refreshed same round. Fetch-back tooling note: anchor fetch-backs at the first '{"comment_id' line — the connector prepends a status line that naive first-line stripping mistakes for a record.
 
 ## How to read
 1. manifest.json - horizon, part list, hashes, boundaries.
