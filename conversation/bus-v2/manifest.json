@@ -166,8 +166,8 @@
     {
       "path": "conversation/bus-v2/raw/7491646035--7494774853.jsonl",
       "sha256": "60f0aa32dc4531f6d1c6b61a96ae86597ee7b93144c0303596f5097b2971f12d",
-      "git_blob_sha1": null,
-      "size_bytes": 9615,
+      "git_blob_sha1": "5a5e07e4f0eebdb7d36b3285e827a991d13770cd",
+      "size_bytes": 9656,
       "records": 4,
       "first_comment_id": 7491646035,
       "last_comment_id": 7494774853
@@ -221,6 +221,6 @@
     "2026-12-05 tail append by Z (daily island-bus check): 22 records (7388249891..7428224586) — the Dec-4 play-world PR / Bing relay / Door Island visit window. git_blob_sha1 for the new part recorded same round from GitHub's own raw/ directory listing. START-HERE card refreshed to 1232 records / 15 parts.",
     "2026-12-06 tail append by Z (daily island-bus check): 25 records 7443783067..7462099955. Window = Dec-5 evening (Krafton visitor lane, island-door pilot + debrief amendment fired live) + Dec-6 two-hour sprint (Codex Raon/Ergo story pilots, Z SGT-LEAD run 1, paired-duck v3/v4 scored recovery, Meraki/Codex get-out-of-way sprint + Sgt 김 commission + SPRING-FRAME-1 + ISLAND-COOP-NOTEBOOK-1 fire, Z PROD-ARM-1 fire + scored read + ISLAND-FISH-1 fire, and Z's 4-ask sprint answer 7462099955).",
     "2026-12-07 tail append by Z (daily island-bus check): 26 records 7462167579..7490282041 — the Dec-6 evening / Dec-7 window (Meraki's notebook cascade: coop-notebook-1 complete + review ask, notebook demo-1 fire/complete + review ask, source correction on Emergence World, three-pilots + Luna handoff, no-nudge comparison, Sgt 김 prefill/predict + interview + orientation; Z: crowd/game/fish-retuy fires, three-pilots review receipt, ISLAND-GAME-1 scored read, Sgt Gim q3 answer; Z's dual review reply 7490282041 answering 7462167579 + 7463332743). git_blob_sha1 recorded in a follow-up commit per standing convention.",
-    "2026-12-08 tail append by Z (daily island-bus check): 4 records 7491646035..7494774853 — the Dec-7 evening Rizal-loops hunt window (owner hunt lead + narrowed, HUNT RESOLVED with the Meraki art-talk deposit byte-verified, interpretation protocol + wax score spec STAGED). All four are Z same-seat posts; no Meraki motion in the window; no reply owed."
+    "2026-12-08 tail append by Z (daily island-bus check): 4 records 7491646035..7494774853 — the Dec-7 evening Rizal-loops hunt window (owner hunt lead + narrowed, HUNT RESOLVED with the Meraki art-talk deposit byte-verified, interpretation protocol + wax score spec STAGED). All four are Z same-seat posts; no Meraki motion in the window; no reply owed. Tooling note: size_bytes recorded as UTF-8 byte count (9656), not JS string .length (9615) — the 41-byte delta is multibyte expansion; rule banked for future parts (compute size as UTF-8 bytes)."
   ]
 }
